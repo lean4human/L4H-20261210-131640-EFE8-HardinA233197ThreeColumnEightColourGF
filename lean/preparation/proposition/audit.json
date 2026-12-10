@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 yields the empty domain but the mandatory anchor makes its filtered count zero.",
+      "clause": "array-domain",
+      "conclusion": "Taking the cardinality of this finite filter gives the stated value a(n).",
+      "definitions": "Fin n × Fin 3 fixes row and column ranges and Fin 8 gives the eight labels 0 through 7.",
+      "dependencies": "Mathlib's Fin, finite function spaces and Finset.filter implement the literal count.",
+      "hypotheses": "The filter keeps exactly the arrays satisfying the anchor, bond and earlier-colour predicates.",
+      "nonvacuity": "For height one, the assigned row (0,1,0) belongs to the filtered function space.",
+      "quantifiers": "Each positive integer height has a count over the entire finite array function space.",
+      "scope_and_credit": "The array domain belongs to Hardin's OEIS NAME and is fixed to width three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height zero the existential has no witness, giving the required zero extension.",
+      "clause": "first-cell",
+      "conclusion": "The only possible witness enforces colour label zero at the designated cell.",
+      "definitions": "The fixed column zero in row zero is exactly the top-left array cell.",
+      "dependencies": "The anchor uses Fin indices and its value map from Mathlib's finite-number types.",
+      "hypotheses": "For n positive, Fin n contains row zero and Fin 3 contains column zero.",
+      "nonvacuity": "The row (0,1,0) at height one has the required anchored colour and legal bonds.",
+      "quantifiers": "The existential chooses the unique row with value zero when the height is positive.",
+      "scope_and_credit": "The top-left zero condition is stated in Hardin's OEIS NAME at local HTML line 131.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Column two has no horizontal successor in Fin 3, leaving exactly two bonds per present row.",
+      "clause": "horizontal-bonds",
+      "conclusion": "The equal and complementary colour exclusions in Hardin's NAME hold on every horizontal bond.",
+      "definitions": "The two endpoint pairs are columns 0 and 1, then columns 1 and 2 of one row.",
+      "dependencies": "The inequalities use Fin 8 equality and the values of its labels in ordinary ℕ addition.",
+      "hypotheses": "Each endpoint pair has unequal Fin 8 labels and its natural-number values sum to a number different from seven.",
+      "nonvacuity": "The height-one row (0,1,0) realizes two allowed horizontal bonds with endpoint sum one.",
+      "quantifiers": "The legal predicate applies rowLegal to every row and rowLegal checks both horizontal bonds.",
+      "scope_and_credit": "Horizontal adjacency is one of the three named directions in Hardin's OEIS definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The successor bound omits the last row, and height one yields no vertical bonds.",
+      "clause": "vertical-bonds",
+      "conclusion": "All consecutive same-column pairs satisfy the vertical exclusion in the source definition.",
+      "definitions": "The legal predicate passes a row followed by its successor to bonds, which compares c j to d j.",
+      "dependencies": "The successor uses the bound i.val + 1 < n and each column ranges over Mathlib's Fin 3.",
+      "hypotheses": "The successor row must be in bounds, and the compared labels must differ and have ordinary sum different from seven.",
+      "nonvacuity": "The first two rows of the first OEIS example, (0,1,7) and (2,3,1), have three legal vertical bonds.",
+      "quantifiers": "For every row with a successor and every column, the bond check compares the two rows at that column.",
+      "scope_and_credit": "Vertical adjacency is explicitly included in Hardin's NAME and repeated in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper endpoints are columns one and two, and the lower endpoints are columns zero and one.",
+      "clause": "antidiagonal-bonds",
+      "conclusion": "The legal predicate enforces the source's antidiagonal direction with exactly these two tests across a row boundary.",
+      "definitions": "The upper row uses column j+1 and the lower row uses column j, matching the two antidiagonal coordinate pairs.",
+      "dependencies": "The adjacent-row quantifier of legal supplies the rows and bonds applies Fin 8 equality and value addition.",
+      "hypotheses": "Both cells must be within the width-three array and must have different labels with sum different from seven.",
+      "nonvacuity": "The OEIS example starting (0,1,7), (2,3,1) has allowed antidiagonal pairs (1,2) and (7,3).",
+      "quantifiers": "Every consecutive row pair has the two stated antidiagonal tests, at base columns zero and one.",
+      "scope_and_credit": "The source specifies antidiagonal adjacency and the fixed TrureTuring archive spells out the same coordinate direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the first row, a prerequisite can only be met in a smaller column index. The anchor is label zero.",
+      "clause": "earlier-colours",
+      "conclusion": "Each trigger demands a strict earlier occurrence of the specified label, and any absent trigger yields no obligation.",
+      "definitions": "The earlier-cell order r < i or r = i and k < j is equivalent to a smaller row-major index 3r+k.",
+      "dependencies": "The Lean definitions prior and normal use the finite row and column orders and exact equality of labels.",
+      "hypotheses": "Labels 2 through 6 require 1, labels 3 through 5 require 2, and label 4 also requires 3.",
+      "nonvacuity": "The valid row (0,1,0) omits all triggering colours, while (0,1,2) exercises the earlier-1 requirement.",
+      "quantifiers": "The three implications are tested at every cell, with existential earlier cells for each triggered prerequisite.",
+      "scope_and_credit": "Hardin's NAME gives the three chains of prerequisites, and the sample arrays permit colours to be absent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty underlying array at height zero fails the first-cell test and does not contribute to the count.",
+      "clause": "zero-extension",
+      "conclusion": "The positive-height generating series equals the Lean series extended at degree zero by a zero coefficient.",
+      "definitions": "At height zero, the same filtered count has no legal array because the required anchor is a Fin 0 witness.",
+      "dependencies": "The legal anchor, Finset cardinality and ℕ-to-ℤ cast determine the coefficient function.",
+      "hypotheses": "OEIS OFFSET 1,1 gives first index one, and all counted values embed in the integers.",
+      "nonvacuity": "The zero coefficient coexists with the nonzero coefficient three at degree one in the source data.",
+      "quantifiers": "PowerSeries.mk has one coefficient for every natural-number degree, including zero.",
+      "scope_and_credit": "Hardin supplied the sequence offset and the frozen statement makes its zero-degree extension explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero has coefficient zero on both sides because the count at height zero is zero and the numerator has a factor x.",
+      "clause": "generating-function",
+      "conclusion": "Multiplication by this unit is reversible in ℤ[[x]], so the frozen equality has exactly Barker's generating-function content.",
+      "definitions": "X is the formal variable. The numerator is x times the given cubic and the denominator is the stated product.",
+      "dependencies": "Mathlib's formal series and integer operations express the assertion. The target uses the literal filtered count.",
+      "hypotheses": "The series uses integer coefficients and a(0)=0, and the denominator has constant coefficient one.",
+      "nonvacuity": "The degree-one identity fixes a(1) at three, in agreement with the first listed source count.",
+      "quantifiers": "The formal series equality asserts coefficient equality in every natural degree for the fixed eight-colour width-three count.",
+      "scope_and_credit": "Barker's dated empirical expression is the second FORMULA line. The later fixed TrureTuring result proves that entire assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree four the numerator still contributes −7168. The recurrence begins at degree five.",
+      "clause": "recurrence-consequence",
+      "conclusion": "Putting the lower-degree count terms on the other side gives the signs +64, −960 and +4096 in the frozen recurrence.",
+      "definitions": "The denominator expands to 1−64x+960x²−4096x³ and its product with the series gives the signed lag terms.",
+      "dependencies": "Coefficient extraction from wishpool_target_prop gives this consequence. The fixed prior solution also proves the recurrence in its own module.",
+      "hypotheses": "All coefficients of the numerator above degree four vanish, which gives the recurrence at exactly the stated starting range.",
+      "nonvacuity": "With the source's first four positive-height counts and the zero extension, the recurrence determines every later coefficient.",
+      "quantifiers": "The derived recurrence applies to every natural degree at least five, so all three previous indices are present.",
+      "scope_and_credit": "The first FORMULA line calls the recurrence empirical and gives neither a separate author nor a date. The second line is Barker's generating function.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "293ea854105939c74f3dc09f9c419db5276d955e31c3d6ab85da3e8e757ae038",
+  "repository": "lean4human/L4H-20261210-131640-EFE8-HardinA233197ThreeColumnEightColourGF",
+  "reviewer_operation": "site-review-SaMmUXP6elUpNgk5XzWzT07b5QlQEE3vtjqu-9l_DiA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source NAME, OFFSET, data, examples and both FORMULA lines identify a single width-three count. The clauses cover the finite domain, anchor, all three bond directions, strict first-use prerequisites, zero extension and full rational generating series. The second empirical assertion, the recurrence, follows by comparing coefficients starting at degree five. The four- through six-column sequences and the two-column sequence count different arrays.",
+  "source_digest": "737c09f6ebd09bea5db706178352db16105799215f06683f3c105aeddaf2d681",
+  "target_id": "proposition"
+}

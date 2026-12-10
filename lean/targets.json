@@ -24,6 +24,30 @@
           "value": "该有理生成函数确定三列三角格条带在所有高度下的互补色对排斥数组计数。三次分母给出上述三阶递推式。"
         }
       },
+      "review": {
+        "boundary_cases": "Fin 0 supplies no anchor witness and gives count zero. At height one the inter-row condition has no instance. Rightmost column and last-row boundaries restrict the displayed bonds to existing cells. The numerator has degree four, so the recurrence starts at n = 5.",
+        "correspondence": {
+          "conclusion": "The complete rational generating function is the requested assertion. The Lean equality multiplies the integer series by the two factors of the source denominator and equates it to Barker's numerator.",
+          "correspondence": "The empty-height anchor is impossible, so the Lean count extends the positive-height series by zero. The denominator has constant coefficient one and is invertible in ℤ[[x]]. The coefficient equation for n ≥ 5 is precisely the displayed recurrence.",
+          "definitions": "The filtered finite function space Fin n × Fin 3 → Fin 8 indexes three-column arrays by rows and columns. The legal predicate fixes the first colour and encodes the three bond directions and the strict row-major prerequisites.",
+          "hypotheses": "Heights in the source count are positive. Every bond with both endpoints present excludes equal labels and ordinary integer sum seven. The order rules require an earlier label only where a triggering colour occurs.",
+          "reviewer": "site-review-SaMmUXP6elUpNgk5XzWzT07b5QlQEE3vtjqu-9l_DiA",
+          "scope": "The fixed proposition is the width-three sequence with the source's eight labels, three bond directions and row-major order. The recurrence is a consequence for the same sequence. OEIS A233196 and A233198–A233200 have different widths.",
+          "source_statement": "OEIS A233197 NAME (local HTML line 131) specifies the arrays. OFFSET (line 184) is 1,1. FORMULA (lines 232 and 234) gives the empirical recurrence and Barker's empirical ordinary generating function."
+        },
+        "dependencies": "Target.lean imports Mathlib and uses its finite types, Finset cardinality and formal power series. TrureTuring's independent prior solution is relevant to the proof submission and the target itself is defined using Mathlib.",
+        "domains": "The height index ranges over ℕ, the row and column ranges are Fin n and Fin 3, and labels are Fin 8. Their natural-number values are used for the bond sum, and the count is cast to ℤ for the series.",
+        "evidence": {
+          "audit_sha256": "8f71e98868583a337a27bb9d3f50029aed98472955dc8462438b6129c6ba559b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "293ea854105939c74f3dc09f9c419db5276d955e31c3d6ab85da3e8e757ae038"
+        },
+        "nonvacuity": "The height-one row (0,1,0) satisfies the anchor, horizontal bonds and order constraints, and the source starts with counts 3, 36, 1440 and 62720. The series equality imposes a coefficient identity at every height.",
+        "preparer": "site-publication-ac08aae968e7de433d077f6d5e57e46e9f68443d",
+        "reviewer": "site-review-SaMmUXP6elUpNgk5XzWzT07b5QlQEE3vtjqu-9l_DiA",
+        "source_sha256": "737c09f6ebd09bea5db706178352db16105799215f06683f3c105aeddaf2d681",
+        "target_digest": "f3b255a3c5538e80c9898722445ec73d1c52cc0bb5b54920c243a2f61d1e3df8"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "ac08aae968e7de433d077f6d5e57e46e9f68443d",
         "sha256": "737c09f6ebd09bea5db706178352db16105799215f06683f3c105aeddaf2d681"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f3b255a3c5538e80c9898722445ec73d1c52cc0bb5b54920c243a2f61d1e3df8"
     }
   }

@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count functions $c:\\{0,\\ldots,n-1\\}\\times\\{0,1,2\\}\\to\\{0,\\ldots,7\\}$ satisfying the following conditions.",
+      "id": "array-domain",
+      "lean_fragment": "exact (Finset.univ.filter (fun A : Fin n × Fin 3 → Fin 8 =>\n    HardinA233197.legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "satisfying the following conditions.\n\n- $c(0,0)=0$.",
+      "id": "first-cell",
+      "lean_fragment": "(∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "horizontal bonds $(i,j)\\text{--}(i,j+1)$",
+      "id": "horizontal-bonds",
+      "lean_fragment": "(c 0 ≠ c 1 ∧ (c 0).val + (c 1).val ≠ 7) ∧\n    (c 1 ≠ c 2 ∧ (c 1).val + (c 2).val ≠ 7)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "vertical bonds $(i,j)\\text{--}(i+1,j)$",
+      "id": "vertical-bonds",
+      "lean_fragment": "(∀ j : Fin 3, c j ≠ d j ∧ (c j).val + (d j).val ≠ 7)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "antidiagonal bonds $(i,j+1)\\text{--}(i+1,j)$ must join two unequal colours whose ordinary integer sum is different from $7$.",
+      "id": "antidiagonal-bonds",
+      "lean_fragment": "(c 1 ≠ d 0 ∧ (c 1).val + (d 0).val ≠ 7) ∧\n    (c 2 ≠ d 1 ∧ (c 2).val + (d 1).val ≠ 7)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In strict row-major order (increasing $3i+j$), each occurrence of any of $2,3,4,5,6$ requires a strictly earlier occurrence of $1$, each occurrence of any of $3,4,5$ requires a strictly earlier occurrence of $2$, and each occurrence of $4$ requires a strictly earlier occurrence of $3$. Colours may be absent.",
+      "id": "earlier-colours",
+      "lean_fragment": "∃ r k, (r < i ∨ r = i ∧ k < j) ∧ f r k = d\n\ndef HardinA233197.normal {n : ℕ} (f : Fin n → HardinA233197.Row) : Prop :=\n  ∀ i j,\n    ((f i j = 2 ∨ f i j = 3 ∨ f i j = 4 ∨ f i j = 5 ∨ f i j = 6) →\n      HardinA233197.prior f i j 1) ∧\n    ((f i j = 3 ∨ f i j = 4 ∨ f i j = 5) →\n      HardinA233197.prior f i j 2) ∧\n    (f i j = 4 → HardinA233197.prior f i j 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The OEIS offset is $1$. Extend the count by $a(0)=0$ and view its values as integers in the formal power series.",
+      "id": "zero-extension",
+      "lean_fragment": "(PowerSeries.mk fun n => (HardinA233197.count n : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{n\\ge 1}a(n)x^n=\\frac{x(3-156x+2016x^2-7168x^3)}{(1-8x)(1-56x+512x^2)}.$$\nEquivalently, in $\\mathbb{Z}[[x]]$,\n$$(1-8x)(1-56x+512x^2)\\sum_{n\\ge 0}a(n)x^n=x(3-156x+2016x^2-7168x^3),$$",
+      "id": "generating-function",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (1 - 8 * X) * (1 - 56 * X + 512 * X ^ 2) *\n    (PowerSeries.mk fun n => (HardinA233197.count n : ℤ)) =\n      X * (3 - 156 * X + 2016 * X ^ 2 - 7168 * X ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=64a(n-1)-960a(n-2)+4096a(n-3)\\qquad(n>4).$$",
+      "id": "recurrence-consequence",
+      "lean_fragment": "(1 - 8 * X) * (1 - 56 * X + 512 * X ^ 2) *\n    (PowerSeries.mk fun n => (HardinA233197.count n : ℤ)) =\n      X * (3 - 156 * X + 2016 * X ^ 2 - 7168 * X ^ 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ac08aae968e7de433d077f6d5e57e46e9f68443d",
+  "reading": {
+    "en": {
+      "contribution": "The fixed target states Barker's generating function as an integer formal-power-series identity after multiplication by the denominator. The zero constant term implements the OEIS offset. Coefficients of degree at least five give the other empirical formula in the entry.",
+      "credit": "R. H. Hardin authored the OEIS counting sequence on 5 December 2013. Colin Barker supplied the empirical generating function on 10 October 2018. The recurrence line carries no separate signature or date. The later TrureTuring formal proof is recorded as HardinA233197Strip.result.",
+      "motivation": "OEIS A233197 counts three-column strips with eight colour labels, local complementary-pair exclusions and a row-major order on first uses. A rational series would determine the exact counts for all heights.",
+      "statement": "With the array count $a(n)$ defined below, prove Barker's empirical ordinary generating function\n$$\\sum_{n\\ge 1}a(n)x^n=\\frac{x(3-156x+2016x^2-7168x^3)}{(1-8x)(1-56x+512x^2)}.$$\nEquivalently, in $\\mathbb{Z}[[x]]$,\n$$(1-8x)(1-56x+512x^2)\\sum_{n\\ge 0}a(n)x^n=x(3-156x+2016x^2-7168x^3),$$\nwhere $a(0)=0$. The denominator has constant coefficient one. In particular, the identity implies the other empirical formula in the same entry,\n$$a(n)=64a(n-1)-960a(n-2)+4096a(n-3)\\qquad(n>4).$$",
+      "title": "Barker's generating function for Hardin's three-column eight-colour arrays (OEIS A233197)"
+    },
+    "zh": {
+      "contribution": "冻结命题在整数系数形式幂级数环中将生成函数清分母。由首格条件得到的零常数项与 OEIS 起始下标相容。比较五次及以上的系数给出同一条目的经验递推式。",
+      "credit": "R. H. Hardin 于 2013 年 12 月 5 日发表 OEIS 计数条目。Colin Barker 于 2018 年 10 月 10 日给出经验生成函数。经验递推式所在行无单列署名或日期。后来的 TrureTuring 形式化解答登记为 HardinA233197Strip.result。",
+      "motivation": "OEIS A233197 计数使用八个颜色标签的三列条带，要求相邻格点排除相同色和互补色，并对部分颜色的首次出现施加行优先次序。有理生成函数确定所有高度的计数。",
+      "statement": "设 $a(n)$ 为下文定义的数组计数。证明 Barker 提出的经验普通生成函数\n$$\\sum_{n\\ge 1}a(n)x^n=\\frac{x(3-156x+2016x^2-7168x^3)}{(1-8x)(1-56x+512x^2)}.$$\n等价地，在 $\\mathbb{Z}[[x]]$ 中，\n$$(1-8x)(1-56x+512x^2)\\sum_{n\\ge 0}a(n)x^n=x(3-156x+2016x^2-7168x^3),$$\n其中 $a(0)=0$。分母的常数项为 $1$。特别地，该恒等式推出同一条目中的另一经验公式\n$$a(n)=64a(n-1)-960a(n-2)+4096a(n-3)\\qquad(n>4).$$",
+      "title": "Barker 关于 Hardin 三列八色数组的生成函数猜想（OEIS A233197）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-131640-EFE8-HardinA233197ThreeColumnEightColourGF",
+  "review_scope": {
+    "boundary_cases": "Fin 0 supplies no anchor witness and gives count zero. At height one the inter-row condition has no instance. Rightmost column and last-row boundaries restrict the displayed bonds to existing cells. The numerator has degree four, so the recurrence starts at n = 5.",
+    "correspondence": {
+      "conclusion": "The complete rational generating function is the requested assertion. The Lean equality multiplies the integer series by the two factors of the source denominator and equates it to Barker's numerator.",
+      "correspondence": "The empty-height anchor is impossible, so the Lean count extends the positive-height series by zero. The denominator has constant coefficient one and is invertible in ℤ[[x]]. The coefficient equation for n ≥ 5 is precisely the displayed recurrence.",
+      "definitions": "The filtered finite function space Fin n × Fin 3 → Fin 8 indexes three-column arrays by rows and columns. The legal predicate fixes the first colour and encodes the three bond directions and the strict row-major prerequisites.",
+      "hypotheses": "Heights in the source count are positive. Every bond with both endpoints present excludes equal labels and ordinary integer sum seven. The order rules require an earlier label only where a triggering colour occurs.",
+      "reviewer": "site-review-SaMmUXP6elUpNgk5XzWzT07b5QlQEE3vtjqu-9l_DiA",
+      "scope": "The fixed proposition is the width-three sequence with the source's eight labels, three bond directions and row-major order. The recurrence is a consequence for the same sequence. OEIS A233196 and A233198–A233200 have different widths.",
+      "source_statement": "OEIS A233197 NAME (local HTML line 131) specifies the arrays. OFFSET (line 184) is 1,1. FORMULA (lines 232 and 234) gives the empirical recurrence and Barker's empirical ordinary generating function."
+    },
+    "dependencies": "Target.lean imports Mathlib and uses its finite types, Finset cardinality and formal power series. TrureTuring's independent prior solution is relevant to the proof submission and the target itself is defined using Mathlib.",
+    "domains": "The height index ranges over ℕ, the row and column ranges are Fin n and Fin 3, and labels are Fin 8. Their natural-number values are used for the bond sum, and the count is cast to ℤ for the series.",
+    "nonvacuity": "The height-one row (0,1,0) satisfies the anchor, horizontal bonds and order constraints, and the source starts with counts 3, 36, 1440 and 62720. The series equality imposes a coefficient identity at every height.",
+    "preparer": "site-publication-ac08aae968e7de433d077f6d5e57e46e9f68443d",
+    "reviewer": "site-review-SaMmUXP6elUpNgk5XzWzT07b5QlQEE3vtjqu-9l_DiA",
+    "source_sha256": "737c09f6ebd09bea5db706178352db16105799215f06683f3c105aeddaf2d681",
+    "target_digest": "f3b255a3c5538e80c9898722445ec73d1c52cc0bb5b54920c243a2f61d1e3df8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "A233197, FORMULA, second line beginning “Empirical g.f.”, Colin Barker, 10 October 2018. NAME and OFFSET specify the arrays and indexing. FORMULA, first line, states the empirical recurrence for n>4.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin authored the original OEIS counting sequence on 5 December 2013. Colin Barker supplied the empirical generating function on 10 October 2018. The TrureTuring fixed declaration HardinA233197Strip.result proves the full generating identity for the literal array count at all heights, including the zero-height convention. Its coefficient comparison also yields the empirical recurrence. The archived record does not establish worldwide priority.",
+    "revision": "ac08aae968e7de433d077f6d5e57e46e9f68443d",
+    "sha256": "737c09f6ebd09bea5db706178352db16105799215f06683f3c105aeddaf2d681"
+  },
+  "source_digest": "737c09f6ebd09bea5db706178352db16105799215f06683f3c105aeddaf2d681",
+  "sources": {
+    "README.md": {
+      "sha256": "737c09f6ebd09bea5db706178352db16105799215f06683f3c105aeddaf2d681"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nabbrev HardinA233197.Row := Fin 3 → Fin 8\n\ndef HardinA233197.rowLegal (c : HardinA233197.Row) : Prop :=\n  (c 0 ≠ c 1 ∧ (c 0).val + (c 1).val ≠ 7) ∧\n    (c 1 ≠ c 2 ∧ (c 1).val + (c 2).val ≠ 7)\n\ndef HardinA233197.bonds (c d : HardinA233197.Row) : Prop :=\n  (∀ j : Fin 3, c j ≠ d j ∧ (c j).val + (d j).val ≠ 7) ∧\n    (c 1 ≠ d 0 ∧ (c 1).val + (d 0).val ≠ 7) ∧\n    (c 2 ≠ d 1 ∧ (c 2).val + (d 1).val ≠ 7)\n\ndef HardinA233197.prior {n : ℕ} (f : Fin n → HardinA233197.Row)\n    (i : Fin n) (j : Fin 3) (d : Fin 8) : Prop :=\n  ∃ r k, (r < i ∨ r = i ∧ k < j) ∧ f r k = d\n\ndef HardinA233197.normal {n : ℕ} (f : Fin n → HardinA233197.Row) : Prop :=\n  ∀ i j,\n    ((f i j = 2 ∨ f i j = 3 ∨ f i j = 4 ∨ f i j = 5 ∨ f i j = 6) →\n      HardinA233197.prior f i j 1) ∧\n    ((f i j = 3 ∨ f i j = 4 ∨ f i j = 5) →\n      HardinA233197.prior f i j 2) ∧\n    (f i j = 4 → HardinA233197.prior f i j 3)\n\ndef HardinA233197.legal {n : ℕ} (A : Fin n × Fin 3 → Fin 8) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n    (∀ i, HardinA233197.rowLegal (fun j => A (i, j))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n),\n      HardinA233197.bonds (fun j => A (i, j))\n        (fun j => A (⟨i.val + 1, h⟩, j))) ∧\n    HardinA233197.normal (fun i j => A (i, j))\n\nnoncomputable def HardinA233197.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 3 → Fin 8 =>\n    HardinA233197.legal A)).card\n\ndef wishpool_target_prop : Prop :=\n  (1 - 8 * X) * (1 - 56 * X + 512 * X ^ 2) *\n    (PowerSeries.mk fun n => (HardinA233197.count n : ℤ)) =\n      X * (3 - 156 * X + 2016 * X ^ 2 - 7168 * X ^ 3)\n",
+    "state": "preparing",
+    "target_digest": "f3b255a3c5538e80c9898722445ec73d1c52cc0bb5b54920c243a2f61d1e3df8"
+  },
+  "target_id": "proposition"
+}
